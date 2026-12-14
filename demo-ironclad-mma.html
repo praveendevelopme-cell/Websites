@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironclad MMA — Demo Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0d0f; --card:#17171b; --line:#2a2a30; --text:#f2f2f2; --muted:#a0a0aa; --accent:#e63946; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Inter, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  h1,h2,h3,.logo,.btn { font-family:Oswald, "Arial Narrow", Impact, sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .demo-bar { background:var(--accent); text-align:center; font-size:.8rem; padding:6px; font-weight:600; }
+  nav { position:sticky; top:0; z-index:10; background:rgba(13,13,15,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { font-size:1.5rem; font-weight:700; } .logo span { color:var(--accent); }
+  .links { display:flex; gap:28px; font-size:.95rem; color:var(--muted); }
+  .links a:hover { color:var(--text); }
+  .menu-btn { display:none; background:none; border:0; color:var(--text); font-size:1.6rem; cursor:pointer; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:14px 28px; border-radius:4px; font-weight:700; border:0; cursor:pointer; font-size:1rem; transition:transform .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.ghost { background:transparent; border:2px solid var(--text); }
+  .hero { min-height:88vh; display:flex; align-items:center; background:
+      radial-gradient(circle at 80% 30%, rgba(230,57,70,.35), transparent 45%),
+      repeating-linear-gradient(135deg, #111 0 2px, transparent 2px 22px), var(--bg); }
+  .hero h1 { font-size:clamp(2.8rem, 8vw, 6rem); line-height:1; }
+  .hero h1 em { color:var(--accent); font-style:normal; }
+  .hero p { color:var(--muted); max-width:520px; margin:20px 0 32px; font-size:1.1rem; }
+  .hero .ctas { display:flex; gap:14px; flex-wrap:wrap; }
+  .stats { display:flex; gap:40px; margin-top:48px; flex-wrap:wrap; }
+  .stats b { display:block; font-family:Oswald, sans-serif; font-size:2rem; color:var(--accent); }
+  .stats small { color:var(--muted); }
+  section { padding:90px 0; }
+  .eyebrow { color:var(--accent); font-weight:600; font-size:.85rem; letter-spacing:.15em; text-transform:uppercase; }
+  h2 { font-size:clamp(2rem, 5vw, 3rem); margin:8px 0 36px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:28px; transition:border-color .2s; }
+  .card:hover { border-color:var(--accent); }
+  .card h3 { font-size:1.4rem; margin-bottom:8px; }
+  .card p { color:var(--muted); font-size:.95rem; }
+  .tag { display:inline-block; font-size:.75rem; background:#2a1215; color:var(--accent); padding:3px 10px; border-radius:20px; margin-bottom:14px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .tab { background:var(--card); border:1px solid var(--line); color:var(--muted); padding:10px 18px; border-radius:4px; cursor:pointer; font-weight:600; }
+  .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .slot { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  .slot:first-child { border-radius:8px 8px 0 0; } .slot:last-child { border-radius:0 0 8px 8px; border-bottom:0; }
+  .slot b { font-family:Oswald, sans-serif; font-size:1.1rem; min-width:110px; }
+  .slot span { flex:1; } .slot small { color:var(--muted); }
+  .price { text-align:center; }
+  .price .amt { font-family:Oswald, sans-serif; font-size:3rem; margin:12px 0; }
+  .price .amt small { font-size:1rem; color:var(--muted); }
+  .price ul { list-style:none; color:var(--muted); margin:16px 0 24px; text-align:left; }
+  .price li { padding:6px 0; border-bottom:1px solid var(--line); } .price li::before { content:"✓ "; color:var(--accent); }
+  .price.featured { border:2px solid var(--accent); transform:scale(1.03); }
+  .coach .avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, var(--accent), #5a0f16); display:grid; place-items:center; font-family:Oswald, sans-serif; font-size:1.6rem; margin-bottom:16px; }
+  .quote { font-style:italic; color:var(--text); } .quote + small { display:block; margin-top:12px; color:var(--muted); }
+  .trial { background:linear-gradient(135deg, #1d0a0c, var(--bg)); border-top:1px solid var(--line); }
+  form { display:grid; gap:14px; max-width:520px; }
+  input, select { width:100%; padding:14px; background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:4px; font:inherit; }
+  input:focus, select:focus { outline:2px solid var(--accent); }
+  .ok { display:none; background:#13261a; border:1px solid #2f7a45; padding:18px; border-radius:6px; }
+  footer { padding:40px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+  @media (max-width:760px) {
+    .links { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; background:var(--bg); padding:20px; border-bottom:1px solid var(--line); }
+    .links.open { display:flex; } .menu-btn { display:block; } nav .btn { display:none; }
+    .price.featured { transform:none; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website: Ironclad MMA is a fictional gym</div>
+<nav><div class="wrap">
+  <a href="#" class="logo">Iron<span>clad</span></a>
+  <div class="links" id="links">
+    <a href="#classes">Classes</a><a href="#timetable">Timetable</a><a href="#pricing">Pricing</a><a href="#coaches">Coaches</a><a href="#trial">Free Trial</a>
+  </div>
+  <a href="#trial" class="btn">Book Free Class</a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">MMA · BJJ · Muay Thai · Boxing</p>
+  <h1>Train like a<br><em>fighter.</em></h1>
+  <p>Beginner-friendly classes for all levels. Get fitter, learn real self-defence, and join a team that pushes you. Your first class is free.</p>
+  <div class="ctas"><a href="#trial" class="btn">Claim Free Class</a><a href="#timetable" class="btn ghost">View Timetable</a></div>
+  <div class="stats"><div><b>40+</b><small>Classes per week</small></div><div><b>6</b><small>Expert coaches</small></div><div><b>0</b><small>Experience needed</small></div></div>
+</div></header>
+
+<section id="classes"><div class="wrap">
+  <p class="eyebrow">What we teach</p><h2>Our Classes</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">All levels</span><h3>MMA</h3><p>Striking, wrestling and grappling combined into complete fight training.</p></div>
+    <div class="card"><span class="tag">Gi &amp; No-Gi</span><h3>Brazilian Jiu-Jitsu</h3><p>Technical ground fighting. Leverage beats strength.</p></div>
+    <div class="card"><span class="tag">Beginners welcome</span><h3>Muay Thai</h3><p>The art of eight limbs. Punches, kicks, elbows and knees.</p></div>
+    <div class="card"><span class="tag">Fitness focus</span><h3>Fight Conditioning</h3><p>High-intensity circuits built for strength, power and cardio.</p></div>
+  </div>
+</div></section>
+
+<section id="timetable" style="background:#111114"><div class="wrap">
+  <p class="eyebrow">Plan your week</p><h2>Timetable</h2>
+  <div class="tabs" id="tabs"></div>
+  <div id="slots"></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <p class="eyebrow">Simple pricing</p><h2>Memberships</h2>
+  <div class="grid">
+    <div class="card price"><h3>Pay As You Go</h3><div class="amt">£12<small>/class</small></div><ul><li>Any single class</li><li>No commitment</li><li>Gloves to borrow</li></ul><a href="#trial" class="btn ghost">Get Started</a></div>
+    <div class="card price featured"><span class="tag">Most popular</span><h3>Unlimited</h3><div class="amt">£65<small>/month</small></div><ul><li>Unlimited classes</li><li>Open mat access</li><li>Free starter gloves</li><li>Cancel anytime</li></ul><a href="#trial" class="btn">Start Free Trial</a></div>
+    <div class="card price"><h3>Student</h3><div class="amt">£45<small>/month</small></div><ul><li>Unlimited classes</li><li>Valid student ID</li><li>Cancel anytime</li></ul><a href="#trial" class="btn ghost">Get Started</a></div>
+  </div>
+</div></section>
+
+<section id="coaches" style="background:#111114"><div class="wrap">
+  <p class="eyebrow">Learn from the best</p><h2>Coaches</h2>
+  <div class="grid">
+    <div class="card coach"><div class="avatar">JR</div><h3>Jay Reid</h3><p>Head Coach · MMA. 12 years of experience, former regional champion.</p></div>
+    <div class="card coach"><div class="avatar">AS</div><h3>Ana Silva</h3><p>BJJ Black Belt. Specialises in teaching complete beginners.</p></div>
+    <div class="card coach"><div class="avatar">KT</div><h3>Kit Thong</h3><p>Muay Thai. Trained in Thailand for 5 years.</p></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><p class="quote">"Walked in having never trained. Six months later I'm fitter than ever and actually enjoy coming."</p><small>Sample review</small></div>
+    <div class="card"><p class="quote">"The coaches make beginners feel welcome. Best decision I made this year."</p><small>Sample review</small></div>
+  </div>
+</div></section>
+
+<section id="trial" class="trial"><div class="wrap">
+  <p class="eyebrow">No experience needed</p><h2>Book your free class</h2>
+  <form id="form">
+    <input required placeholder="Full name" name="name">
+    <input required type="email" placeholder="Email" name="email">
+    <input type="tel" placeholder="Phone (optional)" name="phone">
+    <select required name="class"><option value="">Which class?</option><option>MMA</option><option>Brazilian Jiu-Jitsu</option><option>Muay Thai</option><option>Fight Conditioning</option></select>
+    <button class="btn" type="submit">Book My Free Class</button>
+  </form>
+  <div class="ok" id="ok">✓ <b>You're booked in!</b> We'll email you within 24 hours to confirm your class time. (Demo: nothing was sent.)</div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><span class="logo">Iron<span style="color:var(--accent)">clad</span></span><br>123 Example Street · Demo City</div>
+  <div>Mon–Fri 6am–9pm · Sat–Sun 9am–2pm</div>
+  <div>Demo site</div>
+</div></footer>
+
+<script>
+  const schedule = {
+    Mon:[["06:30","Fight Conditioning","All levels"],["18:00","MMA Fundamentals","Beginners"],["19:15","Muay Thai","All levels"]],
+    Tue:[["12:00","BJJ (No-Gi)","All levels"],["18:00","Boxing","Beginners"],["19:15","MMA Advanced","Experienced"]],
+    Wed:[["06:30","Fight Conditioning","All levels"],["18:00","Muay Thai","Beginners"],["19:15","BJJ (Gi)","All levels"]],
+    Thu:[["12:00","MMA Fundamentals","Beginners"],["18:00","BJJ (No-Gi)","All levels"],["19:15","Sparring","Experienced"]],
+    Fri:[["06:30","Fight Conditioning","All levels"],["18:00","MMA","All levels"]],
+    Sat:[["10:00","Open Mat","All levels"],["11:30","Kids MMA","Ages 7–14"]],
+    Sun:[["10:00","BJJ Fundamentals","Beginners"]]
+  };
+  const tabs = document.getElementById('tabs'), slots = document.getElementById('slots');
+  function show(day) {
+    [...tabs.children].forEach(t => t.classList.toggle('active', t.textContent === day));
+    slots.innerHTML = schedule[day].map(([t, c, l]) => `<div class="slot"><b>${t}</b><span>${c}</span><small>${l}</small></div>`).join('');
+  }
+  Object.keys(schedule).forEach(d => { const b = document.createElement('button'); b.className = 'tab'; b.textContent = d; b.onclick = () => show(d); tabs.appendChild(b); });
+  const today = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()];
+  show(today);
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); e.target.style.display = 'none'; document.getElementById('ok').style.display = 'block'; });
+  document.querySelectorAll('.links a').forEach(a => a.onclick = () => document.getElementById('links').classList.remove('open'));
+</script>
+</body>
+</html>

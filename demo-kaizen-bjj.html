@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaizen BJJ Academy — Demo Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffffff; --soft:#f1f5f9; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#1d4ed8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  h1,h2,.logo { font-family:Fraunces, Georgia, serif; font-weight:600; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .demo-bar { background:var(--accent); color:#fff; text-align:center; font-size:.8rem; padding:6px; }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:70px; }
+  .logo { font-size:1.35rem; } .logo small { font-family:Inter, sans-serif; color:var(--muted); font-size:.8rem; margin-left:6px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:13px 24px; border-radius:8px; font-weight:600; border:0; cursor:pointer; font-size:1rem; }
+  .btn.light { background:var(--soft); color:var(--ink); }
+  .hero { text-align:center; padding:80px 0 70px; background:linear-gradient(var(--bg), var(--soft)); }
+  .hero h1 { font-size:clamp(2.4rem, 6vw, 4.2rem); line-height:1.1; max-width:760px; margin:0 auto; }
+  .hero p { color:var(--muted); font-size:1.15rem; max-width:560px; margin:20px auto 30px; }
+  .belts { display:flex; justify-content:center; gap:6px; margin-top:40px; }
+  .belts span { width:46px; height:10px; border-radius:3px; }
+  section { padding:80px 0; }
+  h2 { font-size:clamp(1.9rem, 4vw, 2.6rem); margin-bottom:12px; }
+  .sub { color:var(--muted); margin-bottom:36px; max-width:560px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:28px; }
+  .feature .ic { width:48px; height:48px; border-radius:12px; background:#dbeafe; display:grid; place-items:center; font-size:1.4rem; margin-bottom:14px; }
+  .feature h3 { margin-bottom:6px; } .feature p { color:var(--muted); }
+  .programmes { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
+  .prog { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .prog h3 { margin-bottom:4px; } .prog .meta { color:var(--accent); font-weight:600; font-size:.9rem; margin-bottom:10px; }
+  .prog p { color:var(--muted); }
+  .faq details { border-bottom:1px solid var(--line); padding:20px 0; }
+  .faq summary { cursor:pointer; font-weight:600; font-size:1.05rem; list-style:none; display:flex; justify-content:space-between; }
+  .faq summary::after { content:"+"; color:var(--accent); font-size:1.4rem; line-height:1; }
+  .faq details[open] summary::after { content:"−"; }
+  .faq details p { color:var(--muted); margin-top:10px; }
+  .book { background:var(--ink); color:#fff; border-radius:24px; padding:50px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .book p { color:#cbd5e1; }
+  .book form { display:grid; gap:12px; }
+  .book input, .book select { padding:13px; border-radius:8px; border:0; font:inherit; }
+  .ok { display:none; background:#14532d; padding:16px; border-radius:8px; }
+  footer { padding:36px 0; color:var(--muted); font-size:.9rem; text-align:center; }
+  @media (max-width:760px) { .book { grid-template-columns:1fr; padding:30px; } nav .light { display:none; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website: Kaizen BJJ Academy is a fictional club</div>
+<nav><div class="wrap">
+  <a href="#" class="logo">Kaizen <small>BJJ Academy</small></a>
+  <div><a href="#faq" class="btn light">FAQ</a> <a href="#book" class="btn">Book a trial</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Brazilian Jiu-Jitsu for complete beginners</h1>
+  <p>A friendly, ego-free academy where you'll get fitter, more confident and better every week. No experience or fitness level needed.</p>
+  <a href="#book" class="btn">Book your free trial class</a>
+  <div class="belts"><span style="background:#e2e8f0"></span><span style="background:#2563eb"></span><span style="background:#7c3aed"></span><span style="background:#92400e"></span><span style="background:#0f172a"></span></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Why train with us</h2><p class="sub">We built Kaizen for people who've never set foot in a martial arts gym.</p>
+  <div class="features">
+    <div class="feature"><div class="ic">🤝</div><h3>Ego-free mats</h3><p>Training partners who help you learn. Nobody is there to hurt you.</p></div>
+    <div class="feature"><div class="ic">📈</div><h3>Structured curriculum</h3><p>A clear 12-week beginners' course, so you always know what comes next.</p></div>
+    <div class="feature"><div class="ic">🧠</div><h3>Self-defence that works</h3><p>Techniques proven against resisting, real opponents.</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--soft)"><div class="wrap">
+  <h2>Programmes</h2><p class="sub">Something for every age and level.</p>
+  <div class="programmes">
+    <div class="prog"><h3>Fundamentals</h3><div class="meta">Adults · Mon, Wed, Fri 7pm</div><p>Our 12-week course covering the core positions, escapes and submissions.</p></div>
+    <div class="prog"><h3>All Levels</h3><div class="meta">Adults · Tue, Thu 7pm · Sat 10am</div><p>Technique and live rolling for students past their first 3 months.</p></div>
+    <div class="prog"><h3>Kids &amp; Teens</h3><div class="meta">Ages 6–15 · Tue, Thu 5pm</div><p>Confidence, discipline and anti-bullying skills in a fun class.</p></div>
+    <div class="prog"><h3>Women's Class</h3><div class="meta">Sun 11am</div><p>A welcoming women-only session for all levels.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <h2>Questions beginners ask</h2><p class="sub">If yours isn't here, just message us.</p>
+  <details><summary>Do I need to be fit to start?</summary><p>No. Most members started with no fitness base. The training gets you fit.</p></details>
+  <details><summary>What should I wear to my first class?</summary><p>Comfortable sportswear without zips or pockets. We'll lend you a gi for your trial.</p></details>
+  <details><summary>Will I get hurt?</summary><p>Beginners never do live rolling in their first weeks, and our coaches supervise every round.</p></details>
+  <details><summary>How much does it cost?</summary><p>Memberships start at £55 a month, and your first class is free.</p></details>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="book">
+    <div><h2>Your first class is on us.</h2><p>Pick a class and we'll save you a spot. We'll send you everything you need to know before you arrive.</p></div>
+    <div>
+      <form id="form">
+        <input required placeholder="Your name">
+        <input required type="email" placeholder="Email">
+        <select required><option value="">Choose a class</option><option>Fundamentals</option><option>Kids &amp; Teens</option><option>Women's Class</option></select>
+        <button class="btn" type="submit">Book free trial</button>
+      </form>
+      <div class="ok" id="ok">✓ You're booked! Check your inbox for details. (Demo: nothing was sent.)</div>
+    </div>
+  </div>
+</div></section>
+
+<footer>Kaizen BJJ Academy · Demo City · Demo site</footer>
+<script>
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); e.target.style.display = 'none'; document.getElementById('ok').style.display = 'block'; });
+</script>
+</body>
+</html>
