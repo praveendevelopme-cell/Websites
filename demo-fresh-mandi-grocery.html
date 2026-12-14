@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Mandi Superstore — Demo Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7faf5; --ink:#14301c; --muted:#5f7466; --line:#dfe8dc; --green:#16a34a; --dark:#14532d; --yellow:#facc15; --red:#dc2626; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Inter, system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; padding-bottom:80px; }
+  h1,h2,h3,.logo { font-family:Poppins, system-ui, sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 18px; }
+  .demo-bar { background:var(--dark); color:#fff; text-align:center; font-size:.8rem; padding:6px; }
+  .strip { background:var(--yellow); text-align:center; font-weight:700; font-size:.9rem; padding:8px; }
+  nav { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; gap:14px; height:64px; }
+  .logo { font-size:1.3rem; color:var(--green); white-space:nowrap; }
+  .search { flex:1; padding:11px 16px; border-radius:999px; border:1px solid var(--line); font:inherit; background:var(--bg); }
+  .btn { display:inline-block; background:var(--green); color:#fff; padding:12px 22px; border-radius:10px; font-weight:700; border:0; cursor:pointer; font:inherit; font-weight:700; }
+  .btn.wa { background:#25d366; color:#06260f; }
+  .hero { padding:40px 0; }
+  .hero .wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:20px; }
+  .hero-main { background:linear-gradient(135deg, var(--dark), var(--green)); color:#fff; border-radius:20px; padding:34px; }
+  .hero-main h1 { font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; }
+  .hero-main p { opacity:.9; margin:12px 0 22px; max-width:420px; }
+  .hero-side { display:grid; gap:12px; }
+  .mini { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; gap:14px; align-items:center; }
+  .mini b { display:block; } .mini small { color:var(--muted); }
+  .mini .ic { font-size:1.8rem; }
+  section { padding:36px 0; }
+  h2 { font-size:1.7rem; margin-bottom:4px; }
+  .sub { color:var(--muted); margin-bottom:18px; }
+  .cats { display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; }
+  .cat { flex:none; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 16px; text-align:center; cursor:pointer; min-width:92px; font:inherit; }
+  .cat span { display:block; font-size:1.6rem; }
+  .cat.on { border-color:var(--green); background:#f0fdf4; font-weight:700; }
+  .products { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:12px; margin-top:16px; }
+  .prod { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; position:relative; }
+  .prod .emoji { font-size:2.6rem; text-align:center; background:var(--bg); border-radius:10px; padding:10px 0; }
+  .prod .name { font-weight:500; font-size:.92rem; min-height:2.6em; }
+  .prod .unit { color:var(--muted); font-size:.78rem; }
+  .prod .row { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+  .prod .price { font-weight:700; } .prod .was { color:var(--muted); text-decoration:line-through; font-size:.8rem; margin-left:4px; font-weight:400; }
+  .offer { position:absolute; top:10px; left:10px; background:var(--red); color:#fff; font-size:.7rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .add { background:var(--green); color:#fff; border:0; border-radius:8px; width:32px; height:32px; font-size:1.2rem; cursor:pointer; }
+  .qty { display:flex; align-items:center; gap:6px; } .qty button { width:28px; height:28px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .empty { color:var(--muted); padding:20px 0; }
+  .delivery { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
+  .postcode { display:flex; gap:8px; margin-top:12px; } .postcode input { flex:1; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; text-transform:uppercase; }
+  .result { margin-top:10px; font-weight:700; min-height:1.5em; }
+  .hours div { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); }
+  .hours .today { color:var(--green); font-weight:700; }
+  .basket-bar { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; padding:14px 18px; display:none; justify-content:space-between; align-items:center; z-index:30; }
+  .basket-bar.show { display:flex; }
+  .sheet { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:40; }
+  .sheet.show { display:flex; }
+  .panel { background:#fff; width:100%; max-width:520px; border-radius:20px 20px 0 0; padding:24px; max-height:85vh; overflow:auto; }
+  .line { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:.95rem; }
+  .note { background:#f0fdf4; border-radius:10px; padding:10px 12px; font-size:.85rem; margin-top:12px; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:28px 0; }
+  @media (max-width:760px) { .hero .wrap, .delivery { grid-template-columns:1fr; } .logo small { display:none; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website: Fresh Mandi is a fictional shop</div>
+<div class="strip">🔥 This week: Basmati rice 10kg £14.99 · Fresh coriander 3 for £1</div>
+<nav><div class="wrap">
+  <a href="#" class="logo">🥬 Fresh Mandi</a>
+  <input class="search" id="search" placeholder="Search atta, paneer, mangoes…">
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-main">
+    <h1>Your local grocer, now online.</h1>
+    <p>Fresh veg, Asian groceries and halal meat. Order for click &amp; collect or local delivery, the same day.</p>
+    <a href="#shop" class="btn" style="background:var(--yellow);color:var(--ink)">Start Shopping</a>
+  </div>
+  <div class="hero-side">
+    <div class="mini"><span class="ic">🚚</span><div><b>Same-day delivery</b><small>Order by 4pm · free over £30</small></div></div>
+    <div class="mini"><span class="ic">🛍️</span><div><b>Click &amp; collect</b><small>Ready in 1 hour</small></div></div>
+    <div class="mini"><span class="ic">🏷️</span><div><b>New offers every week</b><small>See them before you visit</small></div></div>
+  </div>
+</div></header>
+
+<section id="shop"><div class="wrap">
+  <h2>Shop by category</h2><p class="sub">Prices shown are this week's in-store prices.</p>
+  <div class="cats" id="cats"></div>
+  <div class="products" id="products"></div>
+</div></section>
+
+<section id="deliver"><div class="wrap">
+  <div class="delivery">
+    <div>
+      <h2>Do we deliver to you?</h2>
+      <p class="sub" style="margin:0">Enter your postcode to check.</p>
+      <div class="postcode"><input id="pc" placeholder="e.g. UB2 4DB"><button class="btn" onclick="checkPc()">Check</button></div>
+      <div class="result" id="pcResult"></div>
+    </div>
+    <div><h3 style="margin-bottom:8px">Opening Hours</h3><div class="hours" id="hours"></div><p style="margin-top:12px;color:var(--muted)">📍 5 Example Road, Demo Town</p></div>
+  </div>
+</div></section>
+
+<footer>Fresh Mandi Superstore · Demo website</footer>
+
+<div class="basket-bar" id="bar"><span id="barText"></span><button class="btn" style="background:var(--yellow);color:var(--ink)" onclick="openSheet()">View Basket</button></div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
+  <h2>Your Basket</h2>
+  <div id="lines"></div>
+  <div class="line" style="font-weight:700;border:0"><span>Total</span><span id="total"></span></div>
+  <div class="note" id="freeNote"></div>
+  <button class="btn wa" style="width:100%;margin-top:14px" onclick="document.getElementById('sent').style.display='block'">Send Order on WhatsApp</button>
+  <p id="sent" style="display:none;margin-top:10px;color:var(--green);font-weight:700">✓ The real site would open WhatsApp with this shopping list typed out, ready to send to the shop.</p>
+  <button class="btn" style="width:100%;margin-top:10px;background:#eee;color:var(--ink)" onclick="closeSheet()">Keep Shopping</button>
+</div></div>
+
+<script>
+  const cats = { "Offers":"🏷️", "Fruit & Veg":"🥕", "Rice & Atta":"🌾", "Daal & Spices":"🌶️", "Dairy":"🥛", "Halal Meat":"🍗", "Snacks":"🍪" };
+  const products = [
+    ["Basmati Rice","10kg","Rice & Atta",14.99,19.99,"🍚"],["Chakki Atta","10kg","Rice & Atta",8.99,null,"🌾"],["Sona Masoori Rice","5kg","Rice & Atta",7.49,null,"🍚"],
+    ["Fresh Coriander","per bunch","Fruit & Veg",0.35,0.5,"🌿"],["Onions","2kg bag","Fruit & Veg",1.49,null,"🧅"],["Alphonso Mangoes","box of 6","Fruit & Veg",8.99,11.99,"🥭"],["Okra (Bhindi)","500g","Fruit & Veg",1.99,null,"🥒"],["Green Chillies","250g","Fruit & Veg",0.99,null,"🌶️"],["Tomatoes","1kg","Fruit & Veg",1.29,null,"🍅"],
+    ["Toor Daal","2kg","Daal & Spices",4.49,null,"🫘"],["Garam Masala","400g","Daal & Spices",3.49,4.29,"🧂"],["Turmeric Powder","400g","Daal & Spices",2.29,null,"🟡"],["Chana Daal","2kg","Daal & Spices",3.99,null,"🫘"],
+    ["Paneer","1kg","Dairy",6.49,7.99,"🧀"],["Whole Milk","4 pints","Dairy",1.65,null,"🥛"],["Natural Yoghurt","1kg","Dairy",1.99,null,"🥣"],["Desi Ghee","1kg","Dairy",9.99,null,"🧈"],
+    ["Chicken Thighs","1kg","Halal Meat",5.49,null,"🍗"],["Lamb Chops","1kg","Halal Meat",13.99,15.99,"🥩"],["Chicken Mince","1kg","Halal Meat",5.99,null,"🍖"],
+    ["Bombay Mix","1kg","Snacks",3.49,null,"🥜"],["Rusk","Pack","Snacks",1.49,null,"🍞"],["Masala Crisps","Bag","Snacks",0.99,null,"🥔"]
+  ];
+  const cart = {}; let current = "Offers";
+  const catEl = document.getElementById('cats'), prodEl = document.getElementById('products'), search = document.getElementById('search');
+  Object.entries(cats).forEach(([c, e]) => { const b = document.createElement('button'); b.className = 'cat'; b.innerHTML = `<span>${e}</span>${c}`; b.onclick = () => { current = c; search.value = ''; render(); }; catEl.appendChild(b); });
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    [...catEl.children].forEach((b, i) => b.classList.toggle('on', !q && Object.keys(cats)[i] === current));
+    const list = products.filter(p => q ? p[0].toLowerCase().includes(q) : current === "Offers" ? p[4] : p[2] === current);
+    prodEl.innerHTML = list.length ? list.map(p => {
+      const n = p[0], qn = cart[n] ? cart[n].q : 0;
+      return `<div class="prod">${p[4] ? '<span class="offer">OFFER</span>' : ''}<div class="emoji">${p[5]}</div><div class="name">${n}<div class="unit">${p[1]}</div></div>
+        <div class="row"><span class="price">£${p[3].toFixed(2)}${p[4] ? `<span class="was">£${p[4].toFixed(2)}</span>` : ''}</span>
+        ${qn ? `<div class="qty"><button onclick="chg('${n}',-1)">−</button><b>${qn}</b><button onclick="chg('${n}',1)">+</button></div>` : `<button class="add" onclick="chg('${n}',1)">+</button>`}</div></div>`;
+    }).join('') : '<p class="empty">No products found. Try another search.</p>';
+  }
+  function chg(n, by) {
+    const p = products.find(x => x[0] === n); cart[n] = cart[n] || { p:p[3], q:0 }; cart[n].q += by;
+    if (cart[n].q <= 0) delete cart[n]; render(); refresh();
+  }
+  function refresh() {
+    const items = Object.entries(cart), count = items.reduce((s, [, i]) => s + i.q, 0), total = items.reduce((s, [, i]) => s + i.p * i.q, 0);
+    document.getElementById('bar').classList.toggle('show', count > 0);
+    document.getElementById('barText').textContent = `${count} item${count === 1 ? '' : 's'} · £${total.toFixed(2)}`;
+    document.getElementById('lines').innerHTML = items.map(([n, i]) => `<div class="line"><span>${i.q} × ${n}</span><span>£${(i.p * i.q).toFixed(2)}</span></div>`).join('');
+    document.getElementById('total').textContent = '£' + total.toFixed(2);
+    document.getElementById('freeNote').textContent = total >= 30 ? '🎉 You get free delivery!' : `Add £${(30 - total).toFixed(2)} more for free delivery.`;
+    if (!count) closeSheet();
+  }
+  function openSheet() { document.getElementById('sent').style.display = 'none'; document.getElementById('sheet').classList.add('show'); }
+  function closeSheet() { document.getElementById('sheet').classList.remove('show'); }
+  search.addEventListener('input', render);
+  function checkPc() {
+    const v = document.getElementById('pc').value.trim().toUpperCase(), r = document.getElementById('pcResult');
+    if (!v) { r.textContent = ''; return; }
+    const ok = /^(UB1|UB2|UB3|UB4|UB5|UB6|TW3|TW4|TW5|TW7)\b/.test(v);
+    r.style.color = ok ? 'var(--green)' : 'var(--red)';
+    r.textContent = ok ? '✓ Yes! We deliver to you, same day.' : '✗ Sorry, not yet. Click & collect is available.';
+  }
+  const hrs = ["8am – 10pm","7am – 10pm","7am – 10pm","7am – 10pm","7am – 10pm","7am – 10pm","7am – 10pm"];
+  const names = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], today = new Date().getDay();
+  document.getElementById('hours').innerHTML = [1,2,3,4,5,6,0].map(i => `<div class="${i === today ? 'today' : ''}"><span>${names[i]}</span><span>${hrs[i]}</span></div>`).join('');
+  render();
+</script>
+</body>
+</html>

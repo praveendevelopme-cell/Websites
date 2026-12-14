@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fade &amp; Co. Barbers — Demo Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0f0f0f; --card:#1a1a1a; --line:#2b2b2b; --text:#f5f1e8; --muted:#9a958b; --gold:#c9a24b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Inter, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding-bottom:76px; }
+  h1,h2,h3,.logo { font-family:"Bebas Neue", Impact, sans-serif; letter-spacing:.04em; font-weight:400; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+  .demo-bar { background:var(--gold); color:#111; text-align:center; font-size:.8rem; padding:6px; font-weight:700; }
+  nav { position:sticky; top:0; z-index:20; background:rgba(15,15,15,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:62px; }
+  .logo { font-size:1.8rem; } .logo span { color:var(--gold); }
+  .links { display:flex; gap:24px; color:var(--muted); font-size:.95rem; }
+  .btn { display:inline-block; background:var(--gold); color:#111; padding:13px 24px; border-radius:6px; font-weight:700; border:0; cursor:pointer; font-size:1rem; font-family:inherit; }
+  .btn.outline { background:transparent; color:var(--text); border:1px solid var(--text); }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .hero { padding:80px 0 70px; text-align:center; background:
+     radial-gradient(ellipse at top, rgba(201,162,75,.18), transparent 60%),
+     repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,.02) 40px 41px); }
+  .pole { width:14px; height:70px; margin:0 auto 24px; border-radius:7px; background:repeating-linear-gradient(135deg, #c0392b 0 10px, #f5f1e8 10px 20px, #1f4e9c 20px 30px, #f5f1e8 30px 40px); background-size:100% 56px; animation:spin 1.6s linear infinite; }
+  @keyframes spin { to { background-position:0 56px; } }
+  .hero h1 { font-size:clamp(3rem, 10vw, 5.5rem); line-height:.95; }
+  .hero p { color:var(--muted); max-width:480px; margin:18px auto 28px; font-size:1.1rem; }
+  .hero .ctas { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .open-now { display:inline-flex; align-items:center; gap:8px; margin-top:26px; font-size:.9rem; color:var(--muted); }
+  .dot { width:9px; height:9px; border-radius:50%; background:#3fb950; }
+  section { padding:70px 0; }
+  h2 { font-size:2.6rem; margin-bottom:6px; }
+  .sub { color:var(--muted); margin-bottom:30px; }
+  .menu { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .item { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  .item:last-child { border-bottom:0; }
+  .item b { display:block; } .item small { color:var(--muted); }
+  .item .price { font-family:"Bebas Neue", sans-serif; font-size:1.7rem; color:var(--gold); white-space:nowrap; }
+  .book { background:#141414; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stepper { display:grid; gap:24px; }
+  .label { font-weight:700; margin-bottom:10px; color:var(--gold); font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { background:var(--card); border:1px solid var(--line); color:var(--text); padding:10px 14px; border-radius:6px; cursor:pointer; font:inherit; font-size:.95rem; }
+  .chip.on { background:var(--gold); color:#111; border-color:var(--gold); font-weight:700; }
+  .chip.taken { opacity:.3; text-decoration:line-through; cursor:not-allowed; }
+  .summary { background:var(--card); border:1px dashed var(--gold); border-radius:10px; padding:18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .done { display:none; text-align:center; background:var(--card); border:1px solid #2f7a45; border-radius:10px; padding:30px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
+  .tile { aspect-ratio:1; border-radius:8px; display:flex; align-items:flex-end; padding:12px; font-weight:700; font-size:.9rem;
+          background:linear-gradient(160deg, #2a2a2a, #121212); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .tile::before { content:"✂"; position:absolute; top:50%; left:50%; transform:translate(-50%,-60%); font-size:2.6rem; color:#333; }
+  .reviews { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:14px; }
+  .review { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px; }
+  .stars { color:var(--gold); margin-bottom:8px; }
+  .review small { display:block; color:var(--muted); margin-top:10px; }
+  .info { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; }
+  .hours div { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); }
+  .hours .today { color:var(--gold); font-weight:700; }
+  .mapbox { background:var(--card); border:1px solid var(--line); border-radius:10px; min-height:220px; display:grid; place-items:center; text-align:center; color:var(--muted); padding:20px; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:30px 0; border-top:1px solid var(--line); }
+  .sticky-cta { position:fixed; bottom:0; left:0; right:0; display:flex; gap:10px; padding:12px; background:rgba(15,15,15,.96); border-top:1px solid var(--line); z-index:30; }
+  .sticky-cta a { flex:1; text-align:center; }
+  .wa { background:#25d366 !important; color:#06260f !important; }
+  @media (min-width:761px) { .sticky-cta { display:none; } body { padding-bottom:0; } }
+  @media (max-width:760px) { .links { display:none; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website: Fade &amp; Co. is a fictional barbershop</div>
+<nav><div class="wrap">
+  <a href="#" class="logo">Fade <span>&amp;</span> Co.</a>
+  <div class="links"><a href="#prices">Prices</a><a href="#book">Book</a><a href="#work">Our Work</a><a href="#find">Find Us</a></div>
+  <a href="#book" class="btn">Book Now</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pole"></div>
+  <h1>Sharp cuts.<br>No waiting.</h1>
+  <p>Skin fades, beard trims and classic cuts. Book your slot online in 30 seconds and walk straight into the chair.</p>
+  <div class="ctas"><a href="#book" class="btn">Book a Cut</a><a href="#prices" class="btn outline">See Prices</a></div>
+  <div class="open-now"><span class="dot" id="dot"></span><span id="openText">Open now</span></div>
+</div></header>
+
+<section id="prices"><div class="wrap">
+  <h2>Prices</h2><p class="sub">No hidden extras. Card and cash accepted.</p>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap">
+  <h2>Book Online</h2><p class="sub">Pick a service, a day and a time. That's it.</p>
+  <div class="stepper" id="stepper">
+    <div><div class="label">1 · Service</div><div class="chips" id="svcChips"></div></div>
+    <div><div class="label">2 · Day</div><div class="chips" id="dayChips"></div></div>
+    <div><div class="label">3 · Time</div><div class="chips" id="timeChips"><span style="color:var(--muted)">Choose a day first</span></div></div>
+    <div class="summary"><span id="summary">Nothing selected yet</span><button class="btn" id="confirm" disabled>Confirm Booking</button></div>
+  </div>
+  <div class="done" id="done"><h3 style="font-size:2rem">You're booked ✓</h3><p id="doneText" style="color:var(--muted)"></p><p style="color:var(--muted);font-size:.85rem;margin-top:10px">(Demo: no booking was actually made.)</p></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Our Work</h2><p class="sub">The real site would show photos from the shop's Instagram here.</p>
+  <div class="gallery">
+    <div class="tile">Skin Fade</div><div class="tile">Taper + Beard</div><div class="tile">Textured Crop</div>
+    <div class="tile">Kids Cut</div><div class="tile">Hot Towel Shave</div><div class="tile">Line Up</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What customers say</h2><p class="sub">Sample reviews for this demo.</p>
+  <div class="reviews">
+    <div class="review"><div class="stars">★★★★★</div>"Booked online, walked straight in, best fade I've had in years."<small>Sample review</small></div>
+    <div class="review"><div class="stars">★★★★★</div>"Great with my son. He actually sat still for once!"<small>Sample review</small></div>
+    <div class="review"><div class="stars">★★★★★</div>"No more queueing on a Saturday. The booking system is a game changer."<small>Sample review</small></div>
+  </div>
+</div></section>
+
+<section id="find" style="background:#141414"><div class="wrap">
+  <h2>Find Us</h2><p class="sub">12 Example Street, Demo Town</p>
+  <div class="info">
+    <div class="hours" id="hours"></div>
+    <div class="mapbox">📍<br>The real site would embed a Google Map here<br>with a one-tap "Get directions" button.</div>
+  </div>
+</div></section>
+
+<footer>Fade &amp; Co. Barbers · Demo website</footer>
+
+<div class="sticky-cta"><a href="#book" class="btn">Book</a><a href="#" class="btn wa" onclick="alert('The real site would open WhatsApp here.');return false;">WhatsApp</a></div>
+
+<script>
+  const services = [
+    ["Skin Fade", "Includes wash & style", 18, 30], ["Classic Cut", "Scissor or clipper", 15, 30],
+    ["Cut + Beard", "Full fade with beard shape-up", 25, 45], ["Beard Trim", "Shape, line-up & hot towel", 10, 15],
+    ["Kids Cut", "Under 12s", 12, 20], ["Hot Towel Shave", "Traditional cut-throat shave", 20, 30]
+  ];
+  const hours = [["Sunday","Closed"],["Monday","Closed"],["Tuesday","9:30am – 8pm"],["Wednesday","9:30am – 8pm"],["Thursday","9:30am – 8pm"],["Friday","9:30am – 8pm"],["Saturday","9am – 7pm"]];
+  const times = ["9:30","10:00","10:30","11:00","11:30","12:00","13:00","13:30","14:00","15:00","15:30","16:00","17:00","17:30","18:00","19:00"];
+  const state = {};
+
+  document.getElementById('menu').innerHTML = services.map(([n, d, p, m]) =>
+    `<div class="item"><div><b>${n}</b><small>${d} · ${m} min</small></div><div class="price">£${p}</div></div>`).join('');
+
+  const now = new Date();
+  document.getElementById('hours').innerHTML = [1,2,3,4,5,6,0].map(i =>
+    `<div class="${i === now.getDay() ? 'today' : ''}"><span>${hours[i][0]}</span><span>${hours[i][1]}</span></div>`).join('');
+  const closed = now.getDay() < 2 || now.getHours() < 9 || now.getHours() >= 20;
+  if (closed) { document.getElementById('dot').style.background = '#e5534b'; document.getElementById('openText').textContent = 'Closed now · book ahead online'; }
+
+  function chips(el, items, key, cls) {
+    el.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button'); b.className = 'chip' + (it.taken ? ' taken' : ''); b.textContent = it.label;
+      if (!it.taken) b.onclick = () => { [...el.children].forEach(c => c.classList.remove('on')); b.classList.add('on'); state[key] = it; if (it.after) it.after(); update(); };
+      el.appendChild(b);
+    });
+  }
+  chips(document.getElementById('svcChips'), services.map(s => ({ label:`${s[0]} · £${s[2]}`, name:s[0], price:s[2] })), 'svc');
+
+  const days = []; const d = new Date();
+  while (days.length < 6) { if (d.getDay() > 1) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  chips(document.getElementById('dayChips'), days.map(day => ({
+    label: day.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }),
+    after: () => { state.time = null;
+      const seed = day.getDate();
+      chips(document.getElementById('timeChips'), times.map((t, i) => ({ label:t, taken:(i * 7 + seed) % 5 === 0 })), 'time'); }
+  })), 'day');
+
+  function update() {
+    const s = document.getElementById('summary'), c = document.getElementById('confirm');
+    const parts = [state.svc && state.svc.name, state.day && state.day.label, state.time && state.time.label].filter(Boolean);
+    s.textContent = parts.length ? parts.join(' · ') + (state.svc ? ` · £${state.svc.price}` : '') : 'Nothing selected yet';
+    c.disabled = !(state.svc && state.day && state.time);
+  }
+  document.getElementById('confirm').onclick = () => {
+    document.getElementById('stepper').style.display = 'none';
+    document.getElementById('done').style.display = 'block';
+    document.getElementById('doneText').textContent = `${state.svc.name} on ${state.day.label} at ${state.time.label}. See you then!`;
+  };
+</script>
+</body>
+</html>
